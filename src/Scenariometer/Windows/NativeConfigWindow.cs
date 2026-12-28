@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.BaseTypes;
-using KamiToolKit.Nodes;
+using KamiToolKit.Core.Primitives;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Components;
 using Scenariometer.Estimation;
 
 namespace Scenariometer.Windows;
@@ -139,7 +140,7 @@ internal sealed class NativeConfigWindow : NativeAddon
         y = Heading("Measurement", x, y, width);
 
         pauseWhileAfk = Checkbox("Pause the clock while flagged AFK", config.PauseWhileAfk, x, ref y, width);
-        pauseWhileAfk.OnClick = isChecked =>
+        pauseWhileAfk.OnChecked = isChecked =>
         {
             Plugin.Config.PauseWhileAfk = isChecked;
             MarkDirty();
@@ -147,7 +148,7 @@ internal sealed class NativeConfigWindow : NativeAddon
 
         Label("Outlier threshold (minutes)", x, y, LabelWidth);
         outlierSlider = Slider(config.OutlierMinutes, 15, 240, controlX, y, controlWidth);
-        outlierSlider.OnValueChanged = value =>
+        outlierSlider.OnValueUpdate = value =>
         {
             Plugin.Config.OutlierMinutes = value;
             MarkDirty();
@@ -156,7 +157,7 @@ internal sealed class NativeConfigWindow : NativeAddon
 
         Label("Pace window (quests)", x, y, LabelWidth);
         paceWindowSlider = Slider(config.PaceWindow, 0, 200, controlX, y, controlWidth);
-        paceWindowSlider.OnValueChanged = value =>
+        paceWindowSlider.OnValueUpdate = value =>
         {
             Plugin.Config.PaceWindow = value;
             MarkDirty();
@@ -302,14 +303,14 @@ internal sealed class NativeConfigWindow : NativeAddon
         y = Heading("Display", x, y, width);
 
         showBreakdown = Checkbox("Show the per-expansion breakdown", config.ShowExpansionBreakdown, x, ref y, width);
-        showBreakdown.OnClick = isChecked =>
+        showBreakdown.OnChecked = isChecked =>
         {
             Plugin.Config.ShowExpansionBreakdown = isChecked;
             MarkDirty();
         };
 
         openOnLogin = Checkbox("Open the window on login", config.OpenOnLogin, x, ref y, width);
-        openOnLogin.OnClick = isChecked =>
+        openOnLogin.OnChecked = isChecked =>
         {
             Plugin.Config.OpenOnLogin = isChecked;
             MarkDirty();
@@ -321,7 +322,7 @@ internal sealed class NativeConfigWindow : NativeAddon
             x,
             ref y,
             width);
-        chatOnComplete.OnClick = isChecked =>
+        chatOnComplete.OnChecked = isChecked =>
         {
             Plugin.Config.ChatOnQuestComplete = isChecked;
             MarkDirty();
@@ -436,10 +437,10 @@ internal sealed class NativeConfigWindow : NativeAddon
         // placeholder is the one thing this window gets wrong if left alone.
         targetInput.TextLimitsNode.IsVisible = false;
 
-        // NumericInputNode pins its +/- buttons to the top of itself but drops the
-        // value box three pixels below that, so the box reads as sitting low against
-        // them. Centre it - and carry the text with it. Absolute, not relative, so
-        // repeating it every frame lands in the same place rather than creeping.
+        // KamiToolKit 3 centres the value box against the +/- buttons itself, where 2.x
+        // left it three pixels low. All this still adds is SpinnerBoxLift, carrying the
+        // text along with the box. Absolute, not relative, so repeating it every frame
+        // lands in the same place rather than creeping.
         var box = dayStartInput.BackgroundNode;
         var boxY = ((SpinnerHeight - box.Height) / 2f) - SpinnerBoxLift;
 

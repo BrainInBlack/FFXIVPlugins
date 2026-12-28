@@ -16,9 +16,9 @@
       },
       "KamiToolKit": {
         "type": "Direct",
-        "requested": "[2.2.66, )",
-        "resolved": "2.2.66",
-        "contentHash": "THZbwwuHPMr4p6gB+pbSv6nm0iBMnFcAex7XVC2D4YS8nIQ6UrXfZjq1gdldh6SJax7764isbsC1I7Y0IRKTlQ=="
+        "requested": "[3.0.79, )",
+        "resolved": "3.0.79",
+        "contentHash": "2DNOMCALsvSW9W2ESdyDaQIxb4x8l+DNWAIxUsw7k+C6NxoZ+EbJjQZcq5aLrfAH6QdraHcsqxyUXFPa2OYUMw=="
       }
     }
   }

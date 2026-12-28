@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
 
-// This file is MIT, like the plugin it belongs to - but it is <Compile Include>-linked
-// into the Umbra widget as well, and that assembly as a whole is AGPL-3.0-or-later
-// because Umbra is. MIT permits that direction. See LICENSING.md at the repo root.
+// This folder is MIT, unlike the rest of the repo, so that any plugin can copy the
+// contract and read the gates. It is <Compile Include>-linked into the plugin and the
+// Umbra widget, both AGPL-3.0-or-later as a whole; MIT permits that direction. See
+// LICENSING.md at the repo root.
 
 namespace Scenariometer.Contract;
 
