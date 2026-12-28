@@ -105,7 +105,7 @@ The [pull request template](PULL_REQUEST_TEMPLATE.md) has the full checklist.
 
 ## License
 
-By contributing you agree your contributions are licensed under the
-the license that covers the part of the tree you touched: [MIT](../LICENSE) for
-the plugin and the shared contract, [AGPL-3.0-or-later](../src/Scenariometer.Umbra/LICENSE)
-for the Umbra widget. See [LICENSING.md](../LICENSING.md).
+By contributing you agree your contributions are licensed under the license that
+covers the part of the tree you touched: [MIT](../src/Shared/LICENSE) for
+`src/Shared`, [AGPL-3.0-or-later](../LICENSE) for everything else. See
+[LICENSING.md](../LICENSING.md).

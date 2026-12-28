@@ -77,6 +77,10 @@ public sealed class Plugin : IDalamudPlugin
             .GetAwaiter()
             .GetResult();
 
+        // CloseOnZoneTransition is set on all four windows because KamiToolKit 3 defaults
+        // it to false and then tells the game to keep the window open through a loading
+        // screen. 2.x never touched that flag; true leaves it as the game had it.
+        //
         // Title is the window, Subtitle is the plugin - the game's own convention, and
         // KamiToolKit defaults the subtitle to the name passed to Initialize. Setting
         // both to "Scenariometer" printed it twice in the title bar.
@@ -85,6 +89,7 @@ public sealed class Plugin : IDalamudPlugin
             InternalName = "Scenariometer",
             Title = "Main Scenario",
             Size = new Vector2(400f, 560f),
+            CloseOnZoneTransition = true,
         };
 
         datePicker = new NativeDatePickerWindow(OnDatePicked)
@@ -92,6 +97,7 @@ public sealed class Plugin : IDalamudPlugin
             InternalName = "ScenariometerDate",
             Title = "Target date",
             Size = new Vector2(290f, 318f),
+            CloseOnZoneTransition = true,
         };
 
         confirmWindow = new NativeConfirmWindow
@@ -106,6 +112,7 @@ public sealed class Plugin : IDalamudPlugin
             // NativeConfirmWindow.OnSetup warns with the right number if the
             // statement, the question, the button row and the margin stop adding up.
             Size = new Vector2(310f, 172f),
+            CloseOnZoneTransition = true,
         };
 
         nativeConfigWindow = new NativeConfigWindow(ClearHistory, OpenDatePicker, SetTarget)
@@ -120,6 +127,7 @@ public sealed class Plugin : IDalamudPlugin
             // until the next open. NativeConfigWindow.OnSetup warns with the right
             // number whenever the content stops matching this.
             Size = new Vector2(480f, 590f),
+            CloseOnZoneTransition = true,
         };
 
         Services.Commands.AddHandler(CommandName, new CommandInfo(OnCommand)

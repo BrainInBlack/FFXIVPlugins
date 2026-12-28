@@ -123,11 +123,11 @@ from a path the user adds under Umbra's `Settings -> Plugins`. It runs in Umbra'
 assembly load context, so it cannot call into the Dalamud plugin directly. The
 two halves talk over Dalamud IPC.
 
-That boundary is also a **licensing** boundary. Umbra and Una.Drawing are AGPL-3.0,
-so the widget is AGPL-3.0-or-later while the plugin stays MIT. Nothing in
-`src/Scenariometer` may reference Umbra, and Umbra's assemblies are never
-redistributed - every reference to them is `<Private>false</Private>`. See
-`LICENSING.md`.
+Both halves are AGPL-3.0-or-later, but `src/Shared` between them is MIT so that any
+plugin can read the gates, and it may therefore reference neither KamiToolKit nor
+Umbra. Nothing in `src/Scenariometer` may reference Umbra either - the plugin has to
+run without it - and Umbra's assemblies are never redistributed: every reference to
+them is `<Private>false</Private>`. See `LICENSING.md`.
 
 - `src/Shared/ScenariometerContract.cs` is `<Compile Include>`-**linked** into
   both projects rather than built into a shared assembly. Across load contexts a

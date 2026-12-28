@@ -18,22 +18,27 @@
          Scenariometer.json's InternalName and the manifest file name. -->
     <AssemblyName>Scenariometer</AssemblyName>
     <RootNamespace>Scenariometer</RootNamespace>
-    <Version>1.1.1.0</Version>
+    <Version>1.2.0.0</Version>
 
-    <!-- Stated explicitly because the repo is no longer uniformly MIT - the Umbra
-         widget beside this project is AGPL. See LICENSING.md. -->
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- AGPL because KamiToolKit is, and it ships in our zip. See LICENSING.md. -->
+    <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
     <Description>Tracks Main Scenario progress and estimates how long the rest of it will take.</Description>
   </PropertyGroup>
 
   <ItemGroup>
     <None Include="images\**" CopyToOutputDirectory="PreserveNewest" />
+
+    <!-- The AGPL has to travel with the binaries. DalamudPackager zips the output
+         directory, so copying them there is what puts them in latest.zip. -->
+    <None Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="NOTICE.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Native game UI (AtkUnitBase nodes). MIT, and the same library VanillaPlus
-         uses. Ships next to the plugin, so it has to be in the release zip too. -->
-    <PackageReference Include="KamiToolKit" Version="2.2.66" />
+    <!-- Native game UI (AtkUnitBase nodes), and the same library VanillaPlus uses.
+         AGPL-3.0 since 3.0.3. Ships next to the plugin, so it has to be in the release
+         zip too - and NOTICE.txt names the exact version and commit, so bump both. -->
+    <PackageReference Include="KamiToolKit" Version="3.0.79" />
   </ItemGroup>
 
   <ItemGroup>

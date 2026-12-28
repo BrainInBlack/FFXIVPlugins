@@ -1,0 +1,24 @@
+Scenariometer - Main Scenario progress for Final Fantasy XIV
+Copyright (c) 2026 Daniel (BrainInBlack)
+
+This program is free software: you can redistribute it and/or modify it under the
+terms of the GNU Affero General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+The full license text is in LICENSE.txt, next to this file.
+
+Source code
+-----------
+
+Scenariometer (Scenariometer.dll)
+  https://github.com/BrainInBlack/FFXIVPlugins
+  The tag with the same number as the plugin version is the source for that version.
+  The files under src/Shared are additionally available under the MIT license.
+
+KamiToolKit 3.0.79 (KamiToolKit.dll), by MidoriKami, unmodified
+  GNU Affero General Public License, version 3
+  https://github.com/MidoriKami/KamiToolKit/tree/5876828f138c6a858a844e1a626d3745bbadeab8

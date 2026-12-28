@@ -20,10 +20,10 @@
          inside our own root would shadow Umbra's real namespaces at every reference
          site inside the namespace body. -->
     <RootNamespace>ScenariometerUmbra</RootNamespace>
-    <Version>1.1.1.0</Version>
+    <Version>1.2.0.0</Version>
 
-    <!-- AGPL, not the repo's MIT: this assembly references Umbra and Una.Drawing,
-         which are AGPL-3.0 with no linking exception. See LICENSING.md at the repo
+    <!-- AGPL in its own right, not only because the repo is: this assembly references
+         Umbra and Una.Drawing, which are AGPL-3.0 with no linking exception. See LICENSING.md at the repo
          root, and the copy of the license next to this file. -->
     <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
 

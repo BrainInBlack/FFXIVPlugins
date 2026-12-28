@@ -18,6 +18,33 @@ entry without the marker is the first public release.
 
 Nothing yet.
 
+## [1.2.0] - 2026-12-28
+
+The plugin changes license, because the library that draws its windows did. Nothing
+changes in what either half shows or does, and the IPC contract is unchanged, so a
+1.1.x widget keeps working against this plugin and the other way round.
+
+### Changed
+
+- **The plugin is now AGPL-3.0-or-later instead of MIT.** KamiToolKit moved from MIT to
+  AGPL-3.0 on 2026-11-21 and ships inside the plugin's zip. Staying on its last MIT
+  release would have meant no fixes for the part of this plugin most exposed to a game
+  patch. The Umbra widget was AGPL already; `src/Shared`, the IPC contract, stays MIT.
+  Releases up to 1.1.1 remain MIT. See LICENSING.md.
+- KamiToolKit 2.2.66 -> 3.0.79. The namespaces moved, and the checkbox and slider
+  callbacks were renamed. One default changed underneath: 3.x keeps windows open
+  through a loading screen unless told otherwise, so all four windows now set that
+  explicitly to what it was before.
+
+### Added
+
+- The plugin's zip now contains the license text and a notice naming the source of
+  everything in it. Neither was in there before.
+
+### Fixed
+
+- LICENSING.md called Dalamud permissive. It is AGPL-3.0.
+
 ## [1.1.1] - 2026-11-11
 
 Maintenance release for the 2026-11-03 game patch and Dalamud 15.0.4.0. Nothing
@@ -246,7 +273,8 @@ unverified: the AFK clock pause.
 - A generated plugin icon (`scripts/make-icon.py`, stdlib only) and a
   hand-maintained `repo.json` for installing through a custom Dalamud repository.
 
-[Unreleased]: https://github.com/BrainInBlack/FFXIVPlugins/compare/1.1.1...develop
+[Unreleased]: https://github.com/BrainInBlack/FFXIVPlugins/compare/1.2.0...develop
+[1.2.0]: https://github.com/BrainInBlack/FFXIVPlugins/compare/1.1.1...1.2.0
 [1.1.1]: https://github.com/BrainInBlack/FFXIVPlugins/compare/1.1.0...1.1.1
 [1.1.0]: https://github.com/BrainInBlack/FFXIVPlugins/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/BrainInBlack/FFXIVPlugins/releases/tag/1.0.0

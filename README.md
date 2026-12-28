@@ -1,6 +1,6 @@
 # FFXIV plugins
 
-![License: MIT and AGPL-3.0](https://img.shields.io/badge/license-MIT%20%2B%20AGPL--3.0-blue) ![.NET](https://img.shields.io/badge/.NET-10-512bd4?logo=dotnet&logoColor=white) ![Dalamud](https://img.shields.io/badge/Dalamud-API%2015-6f42c1)
+![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue) ![.NET](https://img.shields.io/badge/.NET-10-512bd4?logo=dotnet&logoColor=white) ![Dalamud](https://img.shields.io/badge/Dalamud-API%2015-6f42c1)
 
 Dalamud plugins for Final Fantasy XIV. One repo, one solution, one plugin per
 folder under `src/` - they share the Dalamud API pin, the build, and the plugin
@@ -165,7 +165,9 @@ them wrong - the notes on each say how.
    link definitions at the bottom of the file. Those use the **tag** name, so
    whatever you tag has to match what you write there.
 3. **Clean Release build**, then load it in game and exercise what changed. There
-   is no CI; this is the only test there is.
+   is no CI; this is the only test there is. If KamiToolKit moved, update its version
+   and commit in `src/Scenariometer/NOTICE.txt` - the zip has to name the source of
+   the library it ships.
 4. **Tag the release commit on `main`.** Annotated, so it gets signed.
 5. **Create the GitHub release with a name that has never been used before.**
 
@@ -194,17 +196,16 @@ log, nothing broken. It is expected, not a symptom.
 
 ## License
 
-Two licenses, because there are two binaries:
+**[AGPL-3.0-or-later](LICENSE)**, for the plugin and the Umbra widget alike. Both are
+built on AGPL libraries - KamiToolKit for the plugin's windows, Umbra and Una.Drawing
+for the widget.
 
-- **The plugin** (`src/Scenariometer`) and the shared IPC contract (`src/Shared`)
-  are **[MIT](LICENSE)**.
-- **The Umbra widget** (`src/Scenariometer.Umbra`) is
-  **[AGPL-3.0-or-later](src/Scenariometer.Umbra/LICENSE)**, because Umbra and
-  Una.Drawing are AGPL and a widget cannot be built without referencing them.
+The one exception is `src/Shared`, the IPC contract, which is
+**[MIT](src/Shared/LICENSE)** so that other plugins can read the numbers without taking
+on the AGPL.
 
-The two are separate assemblies that never link to each other - they talk over
-Dalamud IPC, and only strings cross - so the plugin carries nothing copyleft.
-[LICENSING.md](LICENSING.md) explains the split, what it means for redistribution,
+The plugin was MIT up to and including 1.1.1, and those releases stay MIT.
+[LICENSING.md](LICENSING.md) explains the change, what it means for redistribution,
 and why Umbra's assemblies are referenced but never shipped.
 
 Commons Clause is deliberately not used anywhere here: it is not OSI-approved.

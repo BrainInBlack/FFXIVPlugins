@@ -5,9 +5,9 @@ namespace Scenariometer.Contract;
 /// and neither type may appear here.
 ///
 /// The plugin window wants <c>Vector4</c> channels in 0..1; the popup wants
-/// Una.Drawing's <c>Color</c>, which is AGPL and cannot be referenced from this
-/// project at all. Bytes are the one representation both can convert from without
-/// either library crossing the licence boundary.
+/// Una.Drawing's <c>Color</c>, which the plugin does not reference and which is AGPL
+/// where this folder is MIT. Bytes are the one representation both can convert from
+/// without either library being pulled in here.
 /// </summary>
 internal readonly record struct ReportColor(byte R, byte G, byte B, byte A)
 {
